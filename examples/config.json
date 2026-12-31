@@ -1,0 +1,13 @@
+{
+  "account": "example-reader",
+  "human": "example-human",
+  "agents": ["example-writer"],
+  "include": ["example/project"],
+  "exclude": [],
+  "quietMinutes": 30,
+  "intervalSeconds": 20,
+  "reactOnReceipt": false,
+  "inboxEnabled": false,
+  "collectionEnabled": false,
+  "notifyAgent": false
+}

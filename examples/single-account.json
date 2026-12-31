@@ -1,0 +1,18 @@
+{
+  "account": "example-human",
+  "human": "example-human",
+  "agents": [],
+  "include": ["example/project"],
+  "exclude": [],
+  "agentMarkers": {
+    "authors": ["example-human"]
+  },
+  "inboxes": [],
+  "quietMinutes": 30,
+  "staleMinutes": 0,
+  "intervalSeconds": 20,
+  "reactOnReceipt": false,
+  "inboxEnabled": false,
+  "collectionEnabled": false,
+  "notifyAgent": false
+}

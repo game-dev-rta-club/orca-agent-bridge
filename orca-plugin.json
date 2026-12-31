@@ -1,0 +1,95 @@
+{
+  "manifestVersion": 2,
+  "id": "github-agent-bridge",
+  "name": "GitHub Agent Bridge",
+  "version": "0.5.1",
+  "license": "MIT",
+  "repository": "https://github.com/game-dev-rta-club/orca-agent-bridge",
+  "pluginApi": 1,
+  "description": "Unofficial macOS plugin. Route GitHub review comments to the Orca chat named in a pull request and track PRs that need your reply.",
+  "cover": {
+    "path": "docs/cover.png",
+    "alt": "GitHub Agent Bridge showing a selected repository, the marker skill and PR notifications in Orca."
+  },
+  "screenshots": [
+    {
+      "path": "docs/overview.png",
+      "alt": "The Agent setup panel in dark mode shows the skill locations. The light panel shows review notifications and a PR management bot.",
+      "caption": "Install the marker skill, route feedback to the assigned chat and track PRs that need a reply."
+    }
+  ],
+  "engines": {
+    "orca": ">=1.4.314"
+  },
+  "execution": "trusted-worker",
+  "main": "apps/orca-plugin/index.mjs",
+  "capabilities": [
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "storage:own"
+    }
+  ],
+  "contributes": {
+    "panels": [
+      {
+        "id": "pr-skill",
+        "title": "GitHub Bridge",
+        "ui": "components",
+        "entry": "apps/orca-plugin/panel.tsx",
+        "icon": {
+          "mode": "stroke",
+          "viewBox": "0 0 24 24",
+          "path": "M2.8 10.18Q2.1 8.28 2.37 6.38Q2.48 5.57 3.31 5.76Q4.86 6.1 6.13 7Q7.82 6.41 9.57 6.54Q10.97 5.44 12.33 4.9Q13.28 4.54 13.45 5.6Q13.68 6.65 13.58 7.65C15.09 8.22 15.94 9.45 16.9 9.07C17.8 8.71 18.54 6.77 20.56 6.14Q21.46 5.85 21.56 6.91Q21.75 8.72 20.83 10.38Q22.2 11.99 22.14 13.7Q22.1 14.56 21.17 14.51C19.58 14.44 18.67 13.38 17.9 13.43C16.48 13.53 14.91 19.25 8.46 19.25C4.57 19.25 1.86 16.64 1.86 13.28Q1.86 11.61 2.8 10.18ZM6.29 12.6h-0.43a0.43 0.59 0 1 1 0.86 0a0.43 0.59 0 1 1 -0.86 0M11.8 11.96h-0.43a0.43 0.59 0 1 1 0.86 0a0.43 0.59 0 1 1 -0.86 0"
+        }
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "bridge",
+        "text": "PR sync",
+        "icon": "link",
+        "command": "bridge.status"
+      }
+    ],
+    "commands": [
+      {
+        "id": "bridge.status",
+        "title": "GitHub Agent Bridge — Monitoring status"
+      },
+      {
+        "id": "bridge.refresh",
+        "title": "GitHub Agent Bridge — Check now"
+      }
+    ],
+    "settings": [
+      {
+        "key": "manager",
+        "type": "boolean",
+        "default": false,
+        "title": "Monitor GitHub on this computer",
+        "description": "Enable this on one computer only. It also sends notifications to the configured destinations."
+      },
+      {
+        "key": "configPath",
+        "type": "string",
+        "default": "",
+        "title": "Absolute path to the Bridge JSON configuration"
+      },
+      {
+        "key": "stateDir",
+        "type": "string",
+        "default": "",
+        "title": "Absolute path to the Bridge state directory"
+      },
+      {
+        "key": "inboxBot",
+        "type": "string",
+        "default": "",
+        "title": "PR management bot",
+        "description": "Local bot:ID or @name to use when the configuration omits inboxes. Leave both unset to skip sync."
+      }
+    ]
+  }
+}
